@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./src/output.css" rel="stylesheet"> 
+    <title>Restaurent-landing-page</title>
+</head>
+
+  <body class="bg-black text-white font-sans antialiased">
+
+  <!-- হিরো সেকশন (উচ্চতা 912px এবং ব্যাকগ্রাউন্ড ছবির মাপ অনুযায়ী) -->
+  <header class="relative w-full h-[912px] overflow-hidden flex flex-col justify-between">
+    
+    <!-- ব্যাকগ্রাউন্ড ইমেজ (আপনার সেভ করা বার্গার ছবিটি এখানে বসবে) -->
+    <img 
+      src="nave-bg.jpg" 
+      alt="Cheffest Delicious Burger" 
+      class="absolute inset-0 w-full h-[912px] object-cover object-center -z-20"
+    />
+
+    <!-- বাম দিকের সাদা লেখা স্পষ্ট দেখার জন্য হালকা ডার্ক গ্রেডিয়েন্ট -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent -z-10"></div>
+
+    <!-- নেভবার (Figma মাপ অনুযায়ী 1440px প্রস্থ এবং 128px উচ্চতা) -->
+    <nav class="w-full max-w-[1440px] h-[128px] mx-auto px-6 md:px-16 flex items-center justify-between">
+      
+      <!-- বাম দিকের আসল Cheffest লোগো (SVG + Tailwind) -->
+      <a href="#" class="inline-flex flex-col items-center group select-none">
+        
+        <!-- ছুরি, কাঁটাচামচ ও খোলা বৃত্তের SVG আইকন -->
+        <svg class="w-12 h-12 text-white mb-0.5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+          <!-- বাম-নিচের অংশ খোলা বৃত্ত -->
+          <path d="M 16 66 A 38 38 0 1 1 56 86" />
+          
+          <!-- কাঁটাচামচের হাতল ও মাথা -->
+          <path d="M 16 84 L 40 60" />
+          <path d="M 55 45 L 67 33 M 60 50 L 72 38 M 65 55 L 77 43" />
+          <path d="M 55 45 Q 60 58 72 52 L 77 43" />
+
+          <!-- আড়াআড়ি ছুরি -->
+          <path d="M 28 24 C 42 26 56 40 68 58 L 80 70 L 72 78 L 28 34 Z" />
+        </svg>
+
+        <!-- ব্র্যান্ডের মূল নাম (Cheffest) -->
+        <span class="text-[22px] font-black tracking-tight text-white leading-none">
+          Cheffest
+        </span>
+
+        <!-- নিচের ডাবল লাইন ও সাব-টাইটেল (Fast food & Grill) -->
+        <div class="flex items-center gap-1 mt-1 w-full">
+          <div class="flex-1 flex flex-col gap-[2px]">
+            <span class="h-[1.5px] w-full bg-white block"></span>
+            <span class="h-[1.5px] w-full bg-white block"></span>
+          </div>
+          <span class="text-[6.5px] font-semibold tracking-wider text-white whitespace-nowrap">
+            Fast food &amp; Grill
+          </span>
+        </div>
+
+      </a>
+
+      <!-- মাঝখানের মেনু লিংকসমূহ -->
+      <ul class="hidden md:flex items-center space-x-10 text-sm font-medium text-gray-200">
+        <li><a href="#" class="text-white hover:text-amber-400 transition">Welcome</a></li>
+        <li><a href="#menu" class="hover:text-amber-400 transition">Our Menu</a></li>
+        <li><a href="#franchise" class="hover:text-amber-400 transition">Franchise</a></li>
+        <li><a href="#contact" class="hover:text-amber-400 transition">Contact</a></li>
+      </ul>
+
+      <!-- ডান দিকের কার্ট ও সার্চ আইকন -->
+      <div class="flex items-center space-x-6">
+        <!-- শপিং কার্ট আইকন -->
+        <button aria-label="Shopping Cart" class="text-white hover:text-amber-400 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0020 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+        </button>
+
+        <!-- সার্চ আইকন -->
+        <button aria-label="Search" class="text-white hover:text-amber-400 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- হিরো সেকশন টেক্সট ও বাটন (বাম দিকে) -->
+    <div class="w-full max-w-[1440px] mx-auto px-6 md:px-16 my-auto">
+      <div class="max-w-xl">
+        <h1 class="text-5xl md:text-6xl font-extrabold leading-[1.15] tracking-tight text-white mb-5">
+          Welcome! <br />
+          We Made Delicious <br />
+          Food for You
+        </h1>
+        
+        <p class="text-gray-300 text-sm md:text-base leading-relaxed max-w-md mb-8">
+          Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+        </p>
+        
+        <a 
+          href="#order" 
+          class="inline-block bg-[#E5E5E5] text-black text-sm font-bold px-9 py-4 rounded-full hover:bg-white transition duration-300 shadow-lg"
+        >
+          Order Online
+        </a>
+      </div>
+    </div>
+
+    <!-- নিচের স্পেসিং ব্যালেন্স -->
+    <div class="h-12"></div>
+  </header>
+
+  <!-- Why We are Best Food Maker সেকশন (সরাসরি iframe রান্নার ভিডিওসহ) -->
+<section class="w-full bg-[#111111] py-10 px-6">
+  <div class="w-full max-w-[1170px] mx-auto">
+    
+    <!-- ওপরের টাইটেল এবং সাব-টাইটেল -->
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-4">
+        Why We are Best Food <br />
+        Maker
+      </h2>
+      <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem <br class="hidden md:inline" />
+        scrambled it to make a type specimen book.
+      </p>
+    </div>
+
+    <!-- নিচের ২ কলাম লেআউট -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+      
+      <!-- বাম দিকের প্যারাগ্রাফ ও Read More -->
+      <div class="text-gray-300 text-sm md:text-[15px] leading-[1.8] tracking-wide">
+        <p>
+          It is a long established fact that a reader will be distracted layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The normal distribution of letters, as opposed to using 'Content Many desktop publishing packages and web page editors search for 'lorem ipsum' will uncover many web sites still in humour and the like lorem. lorem 
+          <a href="#more" class="text-white font-bold hover:underline ml-1">
+            Read More
+          </a>
+        </p>
+      </div>
+
+      <!-- ডান দিকের YouTube রান্নার ভিডিও (সরাসরি iframe) -->
+      <div class="w-full h-[360px] md:h-[400px] bg-[#0B0B0B] rounded-xl overflow-hidden shadow-2xl">
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/Nbo4qT-OrRc?si=GFGKqEODFwXn0g10" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+ <!-- Our Best & Delicious Menu সেকশন (Figma মাপ অনুযায়ী max-w-[1170px]) -->
+    <section id="menu" class="w-full bg-[#0D0D0D] py-10 px-6 text-white">
+      <div class="w-full max-w-[1170px] mx-auto">
+        <!-- সেকশন টাইটেল -->
+        <div class="text-center mb-12">
+          <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-white">Our Best &amp; Delicious Menu</h2>
+        </div>
+
+        <!-- ক্যাটাগরি ফিল্টার ট্যাবসমূহ -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-6 border-b border-white/10 pb-0 mb-14 text-sm md:text-base font-medium text-gray-300"
+        >
+          <button class="text-white border-b-2 border-white pb-3 px-1 cursor-pointer">All</button>
+          <button class="hover:text-white pb-3 px-1 transition cursor-pointer">Bread</button>
+          <button class="hover:text-white pb-3 px-1 transition cursor-pointer">Chiffon &amp; Rolls</button>
+          <button class="hover:text-white pb-3 px-1 transition cursor-pointer">Donut</button>
+          <button class="hover:text-white pb-3 px-1 transition cursor-pointer">Tacos</button>
+          <button class="hover:text-white pb-3 px-1 transition cursor-pointer">Cakes</button>
+          <button class="hover:text-white pb-3 px-1 transition cursor-pointer">Cookies</button>
+        </div>
+
+        <!-- ৬টি মেনু কার্ডের গ্রিড (৩ কলাম x ২ সারি) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- কার্ড ১: Naan Burger -->
+          <div
+            class="bg-[#181818] rounded-2xl p-6 flex flex-col justify-between border border-white/5 hover:border-white/20 transition duration-300 group"
+          >
+            <div class="w-full h-52 flex items-center justify-center mb-6">
+              <img
+                src="image_9bd7ac2f.jpg"
+                alt="Naan Burger"
+                class="max-h-48 w-auto object-contain group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Double Crispy Chicken Burger</h3>
+              <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6">
+                Double layers of golden-fried crispy chicken fillets topped with melted cheddar cheese,
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-xl font-bold text-white">$1.70</span>
+                <button
+                  aria-label="Add Naan Burger to Cart"
+                  class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- কার্ড ২: Butter Chicken Taco -->
+          <div
+            class="bg-[#181818] rounded-2xl p-6 flex flex-col justify-between border border-white/5 hover:border-white/20 transition duration-300 group"
+          >
+            <div class="w-full h-52 flex items-center justify-center mb-6">
+              <img
+                src="image_c2cbced2.jpg"
+                alt="Butter Chicken Taco"
+                class="max-h-48 w-auto object-contain group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Cheesy Pepperoni Slice</h3>
+              <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6">
+                Crispy hand-tossed crust topped with rich tomato sauce, melted mozzarella cheese, and spicy.
+              </p>
+
+              <div class="flex items-center justify-between">
+                <span class="text-xl font-bold text-white">$2.00</span>
+                <button
+                  aria-label="Add Butter Chicken Taco to Cart"
+                  class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- কার্ড ৩: Chicken Burger -->
+          <div
+            class="bg-[#181818] rounded-2xl p-6 flex flex-col justify-between border border-white/5 hover:border-white/20 transition duration-300 group"
+          >
+            <div class="w-full h-52 flex items-center justify-center mb-6">
+              <img
+                src="image_c6a3f1c8.jpg"
+                alt="Chicken Burger"
+                class="max-h-48 w-auto object-contain group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Crispy Fried Chicken</h3>
+              <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6">
+                Golden-brown, extra crispy fried chicken seasoned with a special blend of herbs and spices.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-xl font-bold text-white">$2.05</span>
+                <button
+                  aria-label="Add Chicken Burger to Cart"
+                  class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- কার্ড ৪: Cheese Chicken Naan -->
+          <div
+            class="bg-[#181818] rounded-2xl p-6 flex flex-col justify-between border border-white/5 hover:border-white/20 transition duration-300 group"
+          >
+            <div class="w-full h-52 flex items-center justify-center mb-6">
+              <img
+                src="image_cdf55e8b.jpg"
+                alt="Cheese Chicken Naan"
+                class="max-h-48 w-auto object-contain group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Grilled Chicken Club Sandwich</h3>
+              <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6">
+                Triple-layered toasted bread stacked with tender grilled chicken, crispy bacon.
+              </p>
+
+              <div class="flex items-center justify-between">
+                <span class="text-xl font-bold text-white">$3.50</span>
+                <button
+                  aria-label="Add Cheese Chicken Naan to Cart"
+                  class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- কার্ড ৫: 3 Layer Burger -->
+          <div
+            class="bg-[#181818] rounded-2xl p-6 flex flex-col justify-between border border-white/5 hover:border-white/20 transition duration-300 group"
+          >
+            <div class="w-full h-52 flex items-center justify-center mb-6">
+              <img
+                src="image_eaef7362.jpg"
+                alt="3 Layer Burger"
+                class="max-h-48 w-auto object-contain group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Mega Layered Black Burger</h3>
+              <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6">
+                Three juicy flame-grilled beef patties layered with crispy bacon, melted cheddar.
+              </p>
+              <div class="flex items-center justify-between">
+                <span class="text-xl font-bold text-white">$3.00</span>
+                <button
+                  aria-label="Add 3 Layer Burger to Cart"
+                  class="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- কার্ড ৬: Sandwich -->
+          <div
+            class="bg-[#181818] rounded-2xl p-6 flex flex-col justify-between border border-white/5 hover:border-white/20 transition duration-300 group"
+          >
+            <div class="w-full h-52 flex items-center justify-center mb-6">
+              <img
+                src="image_fdb8e71b.jpg"
+                alt="Sandwich"
+                class="max-h-48 w-auto object-contain group-hover:scale-105 transition duration-300"
+              />
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Chicken Shawarma Wrap</h3>
+              <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6">
+                Tender spiced grilled chicken wrapped in warm toasted flatbread with crisp lettuce, fresh tomatoes.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- end car here -->
+        <div class="flex justify-center items-center w-full m-auto my-4">
+          <button class="bg-white text-black text-2xl font-bold px-5 py-1 rounded-2xl ">search</button>
+        </div>
+      </div>
+    </section>
+
+      <!-- We believe in making quality food সেকশন (Figma মাপ অনুযায়ী 1440 x 288) -->
+    <section class="w-full bg-[#0A0A0A] min-h-[288px] py-14 px-6 flex items-center justify-center text-white">
+      <div class="w-full max-w-[1440px] mx-auto">
+        <!-- ওপরের হেডিং -->
+        <h2 class="text-3xl md:text-4xl lg:text-[42px] font-bold text-center tracking-tight text-white mb-12 md:mb-14">
+         Fresh Ingredients, Unmatched Taste
+        </h2>
+
+        <!-- নিচের ৪টি পরিসংখ্যান (Stats Grid) -->
+        <div class="w-full max-w-[1170px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <!-- ১ম আইটেম -->
+          <div class="flex flex-col items-center">
+            <span class="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2"> 10M+ </span>
+            <span class="text-gray-300 text-xs md:text-sm font-normal"> Happy Customers </span>
+          </div>
+
+          <!-- ২য় আইটেম -->
+          <div class="flex flex-col items-center">
+            <span class="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2"> 95% </span>
+            <span class="text-gray-300 text-xs md:text-sm font-normal"> Customer Satisfaction </span>
+          </div>
+
+          <!-- ৩য় আইটেম -->
+          <div class="flex flex-col items-center">
+            <span class="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2"> 50+ </span>
+            <span class="text-gray-300 text-xs md:text-sm font-normal"> Our Branches </span>
+          </div>
+
+          <!-- ৪র্থ আইটেম -->
+          <div class="flex flex-col items-center">
+            <span class="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2"> 120+ </span>
+            <span class="text-gray-300 text-xs md:text-sm font-normal"> Total Employees </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- Start The Adventure Today And Become a Franchisee সেকশন (Figma মাপ অনুযায়ী 1170 x 438) -->
+    <section id="franchise" class="w-full bg-[#0A0A0A] px-6 text-white">
+      <div class="w-full max-w-[1170px] min-h-[438px] mx-auto flex flex-col items-center justify-center text-center">
+        <!-- ওপরের ২ লাইনের হেডিং -->
+        <h2 class="text-3xl sm:text-4xl md:text-[46px] font-bold leading-[1.2] tracking-tight text-white mb-6">
+          Join Our Growing Family And <br />
+          Launch Your Own Restaurant
+        </h2>
+
+        <!-- মাঝখানের প্যারাগ্রাফ -->
+        <p class="text-gray-300 text-sm md:text-[15px] leading-[1.8] max-w-[1050px] mx-auto mb-12">
+          Partner with Cheffest to bring freshly crafted, mouthwatering fast food and grilled specialties to your local
+          community. We provide complete end-to-end support, including proven recipes, kitchen setup, staff training,
+          and impactful marketing campaigns. Whether you are a first-time entrepreneur or an experienced business owner,
+          our profitable franchise model is built for your long-term success.
+        </p>
+
+        <!-- নিচের সাদা পিল-শেপ বাটন -->
+        <a
+          href="#franchise-apply"
+          class="inline-block bg-white text-black text-sm md:text-base font-bold px-10 py-4 rounded-full hover:bg-gray-200 transition duration-300 shadow-lg"
+        >
+          Apply for Franchise
+        </a>
+      </div>
+    </section>
+
+   <!-- What Our Clients Are Saying সেকশন (Figma মাপ অনুযায়ী 1170 x 912) -->
+<section class="w-full bg-[#0A0A0A] py-10 px-6 text-white">
+  <div class="w-full max-w-[1170px] min-h-[912px] mx-auto flex flex-col justify-center">
+    
+    <!-- সেকশন হেডিং -->
+    <div class="text-center mb-14">
+      <h2 class="text-3xl sm:text-4xl md:text-[44px] font-bold tracking-tight text-white">
+        What Our Clients Are Saying
+      </h2>
+    </div>
+
+    <!-- ৬টি রিভিউ কার্ডের গ্রিড (৩ কলাম x ২ সারি) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      
+      <!-- কার্ড ১: Michal Gun -->
+      <div class="bg-[#181818] rounded-2xl p-8 border border-white/5 hover:border-white/15 transition duration-300">
+        <!-- প্রোফাইল তথ্য -->
+        <div class="flex items-center gap-4 mb-5">
+          <img 
+            src="friend-tour-delhi.jpg" 
+            alt="Michal Gun" 
+            class="w-14 h-14 rounded-full object-cover bg-gray-700"
+          />
+          <div>
+            <h3 class="text-base font-bold text-white leading-snug">Michal Gun</h3>
+            <p class="text-xs text-gray-400 mb-1.5">Head of sales at Tesla</p>
+            <!-- ৫টি স্টার রেটিং -->
+            <div class="flex items-center gap-1 text-[#FFA800]">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- কোটেশন আইকন ও ডিভাইডার লাইন -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-4xl font-serif font-bold text-white leading-none select-none">“</span>
+          <div class="h-[1px] flex-1 bg-white/10"></div>
+        </div>
+
+        <!-- রিভিউ টেক্সট -->
+        <p class="text-gray-300 text-xs md:text-sm leading-relaxed">
+          There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
+        </p>
+      </div>
+
+      <!-- কার্ড ২: Aleena White -->
+      <div class="bg-[#181818] rounded-2xl p-8 border border-white/5 hover:border-white/15 transition duration-300">
+        <div class="flex items-center gap-4 mb-5">
+          <img 
+            src="friend-tour-delhi.jpg" 
+            alt="Aleena White" 
+            class="w-14 h-14 rounded-full object-cover bg-gray-700"
+          />
+          <div>
+            <h3 class="text-base font-bold text-white leading-snug">Aleena White</h3>
+            <p class="text-xs text-gray-400 mb-1.5">Accountant of Ozone</p>
+            <div class="flex items-center gap-1 text-[#FFA800]">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-4xl font-serif font-bold text-white leading-none select-none">“</span>
+          <div class="h-[1px] flex-1 bg-white/10"></div>
+        </div>
+        <p class="text-gray-300 text-xs md:text-sm leading-relaxed">
+          There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
+        </p>
+      </div>
+
+      <!-- কার্ড ৩: Cries Lee -->
+      <div class="bg-[#181818] rounded-2xl p-8 border border-white/5 hover:border-white/15 transition duration-300">
+        <!-- প্রোফাইল তথ্য -->
+        <div class="flex items-center gap-4 mb-5">
+          <img 
+            src="friend-tour-delhi.jpg" 
+            alt="Michal Gun" 
+            class="w-14 h-14 rounded-full object-cover bg-gray-700"
+          />
+          <div>
+            <h3 class="text-base font-bold text-white leading-snug">Michal Gun</h3>
+            <p class="text-xs text-gray-400 mb-1.5">Head of sales at Tesla</p>
+            <!-- ৫টি স্টার রেটিং -->
+            <div class="flex items-center gap-1 text-[#FFA800]">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- কোটেশন আইকন ও ডিভাইডার লাইন -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-4xl font-serif font-bold text-white leading-none select-none">“</span>
+          <div class="h-[1px] flex-1 bg-white/10"></div>
+        </div>
+
+        <!-- রিভিউ টেক্সট -->
+        <p class="text-gray-300 text-xs md:text-sm leading-relaxed">
+          There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
+        </p>
+      </div>
+
+        <!-- Caard 4: Michal Gun -->
+      <div class="bg-[#181818] rounded-2xl p-8 border border-white/5 hover:border-white/15 transition duration-300">
+        <!-- প্রোফাইল তথ্য -->
+        <div class="flex items-center gap-4 mb-5">
+          <img 
+            src="friend-tour-delhi.jpg" 
+            alt="Michal Gun" 
+            class="w-14 h-14 rounded-full object-cover bg-gray-700"
+          />
+          <div>
+            <h3 class="text-base font-bold text-white leading-snug">Michal Gun</h3>
+            <p class="text-xs text-gray-400 mb-1.5">Head of sales at Tesla</p>
+            <!-- ৫টি স্টার রেটিং -->
+            <div class="flex items-center gap-1 text-[#FFA800]">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- কোটেশন আইকন ও ডিভাইডার লাইন -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-4xl font-serif font-bold text-white leading-none select-none">“</span>
+          <div class="h-[1px] flex-1 bg-white/10"></div>
+        </div>
+
+        <!-- রিভিউ টেক্সট -->
+        <p class="text-gray-300 text-xs md:text-sm leading-relaxed">
+          There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
+        </p>
+      </div>
+
+        <!-- Card 5: Michal Gun -->
+      <div class="bg-[#181818] rounded-2xl p-8 border border-white/5 hover:border-white/15 transition duration-300">
+        <!-- প্রোফাইল তথ্য -->
+        <div class="flex items-center gap-4 mb-5">
+          <img 
+            src="friend-tour-delhi.jpg" 
+            alt="Michal Gun" 
+            class="w-14 h-14 rounded-full object-cover bg-gray-700"
+          />
+          <div>
+            <h3 class="text-base font-bold text-white leading-snug">Michal Gun</h3>
+            <p class="text-xs text-gray-400 mb-1.5">Head of sales at Tesla</p>
+            <!-- ৫টি স্টার রেটিং -->
+            <div class="flex items-center gap-1 text-[#FFA800]">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- কোটেশন আইকন ও ডিভাইডার লাইন -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-4xl font-serif font-bold text-white leading-none select-none">“</span>
+          <div class="h-[1px] flex-1 bg-white/10"></div>
+        </div>
+
+        <!-- রিভিউ টেক্সট -->
+        <p class="text-gray-300 text-xs md:text-sm leading-relaxed">
+          There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
+        </p>
+      </div>
+
+        <!-- Card 6: Michal Gun -->
+      <div class="bg-[#181818] rounded-2xl p-8 border border-white/5 hover:border-white/15 transition duration-300">
+        <!-- প্রোফাইল তথ্য -->
+        <div class="flex items-center gap-4 mb-5">
+          <img 
+            src="friend-tour-delhi.jpg" 
+            alt="Michal Gun" 
+            class="w-14 h-14 rounded-full object-cover bg-gray-700"
+          />
+          <div>
+            <h3 class="text-base font-bold text-white leading-snug">Michal Gun</h3>
+            <p class="text-xs text-gray-400 mb-1.5">Head of sales at Tesla</p>
+            <!-- ৫টি স্টার রেটিং -->
+            <div class="flex items-center gap-1 text-[#FFA800]">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- কোটেশন আইকন ও ডিভাইডার লাইন -->
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-4xl font-serif font-bold text-white leading-none select-none">“</span>
+          <div class="h-[1px] flex-1 bg-white/10"></div>
+        </div>
+
+        <!-- রিভিউ টেক্সট -->
+        <p class="text-gray-300 text-xs md:text-sm leading-relaxed">
+          There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.
+        </p>
+      </div>
+
+    </div>
+  </div>
+  </section>
+
+  <!-- For more Support সেকশন (Figma মাপ অনুযায়ী 1440 x 368) -->
+<section class="w-full bg-white text-black">
+  <div class="w-full max-w-[1440px] min-h-[368px] mx-auto px-6 py-16 flex flex-col items-center justify-center text-center">
+    
+    <!-- ওপরের হেডিং -->
+    <h2 class="text-3xl sm:text-4xl md:text-[46px] font-extrabold tracking-tight text-black mb-10">
+      For more Support
+    </h2>
+
+    <!-- নিচের ইমেইল ফর্ম (ইনপুট বক্স ও সাবস্ক্রাইব বাটন) -->
+    <form action="#" method="POST" class="w-full max-w-[660px] flex flex-col sm:flex-row items-center justify-center gap-4">
+      
+      <!-- Enter Email ইনপুট বক্স -->
+      <input 
+        type="email" 
+        placeholder="Enter Email" 
+        required
+        class="w-full sm:flex-1 h-[62px] px-8 rounded-full border border-black text-black placeholder-gray-600 text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-black/20 transition"
+      />
+
+      <!-- Subscribe বাটন -->
+      <button 
+        type="submit" 
+        class="w-full sm:w-auto h-[62px] px-11 rounded-full bg-black text-white text-sm md:text-base font-semibold hover:bg-neutral-800 transition duration-300 cursor-pointer shrink-0"
+      >
+        Subscribe
+      </button>
+
+    </form>
+
+  </div>
+</section>
+
+<!-- mapse section starte here -->
+
+ <!-- Our Restaurants / Location সেকশন (Figma মাপ অনুযায়ী 1170 x 470) -->
+<section id="contact" class="w-full bg-[#0A0A0A] py-20 px-6 text-white">
+  <div class="w-full max-w-[1170px] min-h-[470px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    
+    <!-- বাম দিকের কন্টেন্ট (পরিবর্তিত নতুন টেক্সট ও বাটন) -->
+    <div class="lg:col-span-6 flex flex-col justify-center">
+      <h2 class="text-3xl sm:text-4xl md:text-[42px] font-bold leading-[1.2] tracking-tight text-white mb-6">
+        Visit Our Locations. <br />
+        Craving Great Food Nearby?
+      </h2>
+
+      <p class="text-gray-300 text-sm md:text-[15px] leading-[1.7] max-w-md mb-10">
+        Enjoy freshly prepared meals in a warm, welcoming atmosphere with your loved ones or team. Explore our branches across the city and drop by for an unforgettable dining experience.
+      </p>
+
+      <div>
+        <a 
+          href="#branches" 
+          class="inline-block bg-white text-black text-sm md:text-base font-bold px-10 py-4 rounded-full hover:bg-gray-200 transition duration-300 shadow-lg"
+        >
+          Locate Nearest Branch
+        </a>
+      </div>
+    </div>
+
+    <!-- ডান দিকের ডার্ক ম্যাপ বক্স (Map/Satellite ও Zoom কন্ট্রোলসহ) -->
+    <div class="lg:col-span-6 relative w-full h-[380px] md:h-[430px] bg-[#141414] rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+      
+      <!-- আসল Google Map এম্বেড (ডার্ক ফিল্টারসহ) -->
+     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d39272.4471211378!2d90.32326032459125!3d23.814179607046423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c10059d082c5%3A0xf3a9aeca040b6045!2sFood%20In%20200!5e0!3m2!1sen!2sbd!4v1796294876047!5m2!1sen!2sbd" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+      <!-- ওপরের বাম দিকের Map | Satellite টগল বাটন (ছবির ডিজাইন অনুযায়ী) -->
+      <div class="absolute top-4 left-4 bg-white rounded-md shadow-md flex overflow-hidden text-xs font-semibold z-10">
+        <button class="px-4 py-2 text-black bg-white border-r border-gray-200 cursor-pointer">
+          Map
+        </button>
+        <button class="px-4 py-2 text-gray-500 bg-white hover:text-black transition cursor-pointer">
+          Satellite
+        </button>
+      </div>
+
+      <!-- নিচের ডান দিকের + এবং - জুম বাটন -->
+      <div class="absolute bottom-4 right-4 bg-white rounded-md shadow-md flex flex-col overflow-hidden text-black z-10">
+        <button aria-label="Zoom In" class="w-9 h-9 flex items-center justify-center text-lg font-bold border-b border-gray-200 hover:bg-gray-100 transition cursor-pointer">
+          +
+        </button>
+        <button aria-label="Zoom Out" class="w-9 h-9 flex items-center justify-center text-lg font-bold hover:bg-gray-100 transition cursor-pointer">
+          −
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+ <section class="w-full">
+    <footer class="bg-[#181818] text-white w-full px-6 py-12 md:px-10 md:pt-20 md:pb-16">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Top Columns -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-12 md:mb-20">
+          
+          <!-- Column 1 -->
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-6">Our Products</h3>
+            <ul class="space-y-4 text-sm text-neutral-300">
+              <li><a href="#" class="hover:text-white transition-colors">Our menus</a></li>
+              <li><a href="#" class="hover:text-white transition-colors">Our burgers</a></li>
+              <li><a href="#" class="hover:text-white transition-colors">Our times sides</a></li>
+              <li><a href="#" class="hover:text-white transition-colors">Our naandwiches</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 2 -->
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-6">legal information</h3>
+            <ul class="space-y-4 text-sm text-neutral-300">
+              <li><a href="#" class="hover:text-white transition-colors">Legal Notice</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3 -->
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-6">Contact us</h3>
+            <ul class="space-y-4 text-sm text-neutral-300">
+              <li><a href="#" class="hover:text-white transition-colors">Contacts</a></li>
+              <li><a href="#" class="hover:text-white transition-colors">Our addresses</a></li>
+              <li><a href="#" class="hover:text-white transition-colors">Become a Times Square franchisee</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 4 -->
+          <div>
+            <h3 class="text-lg font-semibold text-white mb-6">We accept</h3>
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-4">
+                <!-- Mastercard SVG -->
+                <svg width="44" height="28" viewBox="0 0 44 28" fill="none" xmlns="http://w3.org">
+                  <circle cx="15" cy="14" r="12" fill="#EB001B"/>
+                  <circle cx="29" cy="14" r="12" fill="#F79E1B" fill-opacity="0.9"/>
+                </svg>
+
+                <!-- Dutch-Bangla Bank (DBBL / Nexus) SVG -->
+                <svg width="86" height="32" viewBox="0 0 86 32" fill="none" xmlns="http://w3.org">
+                  <rect width="86" height="32" rx="3" fill="#FFFFFF"/>
+                  <!-- DBBL Red, Blue, Green Emblem -->
+                  <circle cx="17" cy="16" r="9" fill="#006A4E"/>
+                  <path d="M17 7C21.97 7 26 11.03 26 16H17V7Z" fill="#E31837"/>
+                  <path d="M17 25C12.03 25 8 20.97 8 16H17V25Z" fill="#004B8D"/>
+                  <circle cx="17" cy="16" r="3" fill="#FFFFFF"/>
+                  <!-- Text -->
+                  <text x="31" y="14" fill="#004B8D" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" letter-spacing="0.2">DBBL</text>
+                  <text x="31" y="23" fill="#E31837" font-family="Arial, sans-serif" font-weight="700" font-size="7">NEXUS</text>
+                </svg>
+              </div>
+
+              <div class="flex items-center">
+                <!-- American Express SVG -->
+                <svg width="56" height="36" viewBox="0 0 56 36" fill="none" xmlns="http://w3.org">
+                  <rect width="56" height="36" rx="2" fill="#2E77BC"/>
+                  <text x="28" y="16" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">BANGLADE</text>
+                  <text x="28" y="26" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="7.5">EXPRESS</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Divider Line -->
+        <hr class="border-t border-[#383838] mb-8">
+
+        <!-- Bottom Section -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+          <div class="flex items-center gap-5">
+            <!-- Facebook -->
+            <a href="#" aria-label="Facebook" class="text-white hover:opacity-75 transition-opacity">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>
+              </svg>
+            </a>
+            <!-- Twitter -->
+            <a href="#" aria-label="Twitter" class="text-white hover:opacity-75 transition-opacity">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.46 6C21.69 6.35 20.86 6.58 20 6.69C20.88 6.16 21.56 5.32 21.88 4.31C21.05 4.81 20.13 5.16 19.16 5.36C18.37 4.5 17.26 4 16 4C13.65 4 11.73 5.92 11.73 8.29C11.73 8.63 11.77 8.96 11.84 9.27C8.28 9.09 5.11 7.38 3 4.79C2.63 5.42 2.42 6.16 2.42 6.94C2.42 8.43 3.17 9.75 4.33 10.5C3.62 10.5 2.96 10.3 2.38 10V10.05C2.38 12.15 3.86 13.88 5.82 14.28C5.46 14.38 5.08 14.43 4.69 14.43C4.42 14.43 4.15 14.4 3.89 14.35C4.43 16.06 6 17.3 7.89 17.33C6.43 18.48 4.58 19.16 2.56 19.16C2.22 19.16 1.88 19.14 1.54 19.1C3.44 20.32 5.7 21.03 8.12 21.03C16 21.03 20.33 14.46 20.33 8.79C20.33 8.6 20.33 8.42 20.32 8.23C21.16 7.63 21.88 6.87 22.46 6Z"/>
+              </svg>
+            </a>
+            <!-- Discord -->
+            <a href="#" aria-label="Discord" class="text-white hover:opacity-75 transition-opacity">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4C14.81 4.33 14.6 4.77 14.45 5.12C12.87 4.88 11.3 4.88 9.75 5.12C9.6 4.77 9.38 4.33 9.19 4C7.68 4.26 6.24 4.71 4.91 5.33C2.2 9.38 1.47 13.33 1.83 17.22C3.61 18.54 5.33 19.34 7.03 19.86C7.45 19.29 7.82 18.68 8.14 18.04C7.53 17.81 6.95 17.53 6.4 17.2C6.55 17.09 6.69 16.98 6.83 16.86C10.18 18.41 13.82 18.41 17.13 16.86C17.27 16.98 17.41 17.09 17.56 17.2C17.01 17.53 16.43 17.81 15.82 18.04C16.14 18.68 16.51 19.29 16.93 19.86C18.63 19.34 20.35 18.54 22.13 17.22C22.56 12.71 21.39 8.8 19.27 5.33ZM8.68 14.81C7.66 14.81 6.83 13.87 6.83 12.72C6.83 11.57 7.64 10.63 8.68 10.63C9.72 10.63 10.55 11.57 10.53 12.72C10.53 13.87 9.72 14.81 8.68 14.81ZM15.32 14.81C14.3 14.81 13.47 13.87 13.47 12.72C13.47 11.57 14.28 10.63 15.32 10.63C16.36 10.63 17.19 11.57 17.17 12.72C17.17 13.87 16.36 14.81 15.32 14.81Z"/>
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" aria-label="LinkedIn" class="text-white hover:opacity-75 transition-opacity">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+              </svg>
+            </a>
+          </div>
+
+          <p class="text-[13px] text-neutral-300">&copy; 2026 Nayef All rights reserved.</p>
+        </div>
+
+      </div>
+    </footer>
+  </section>
+
+    
+</body>
+</html>

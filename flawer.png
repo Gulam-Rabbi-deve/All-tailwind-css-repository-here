@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- saved from url=(0037)http://127.0.0.1:5500/test-file2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my-test-file</title>
+    <link rel="stylesheet" href="./my-test-file_files/test-file2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  </head>
+  <body>
+    <div class="boss-container">
+      <!-- header part starte heare -->
+      <header>
+        <!-- navber start heare -->
+        <nav>
+          <img src="./my-test-file_files/imgs-1.jpeg" alt="">
+          <ul class="nav-ul">
+            <li><a href="http://127.0.0.1:5500/test-file2.html#">Home</a></li>
+            <li><a href="http://127.0.0.1:5500/test-file2.html#">About</a></li>
+            <li><a href="http://127.0.0.1:5500/test-file2.html#">Features</a></li>
+            <li><a href="http://127.0.0.1:5500/test-file2.html#">Categories</a></li>
+            <li><a href="http://127.0.0.1:5500/test-file2.html#">Contact</a></li>
+          </ul>
+          <div class="search-box">
+            <button type="submit">🔍</button>
+            <input type="search" placeholder="Search Here...">
+          </div>
+        </nav>
+      </header>
+
+      <!-- hero section starte heare -->
+      <section class="hero-section">
+        <div class="hero-sine">&lt;</div>
+
+        <div class="hero-child-img1">
+          <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.21 PM (1).jpeg" alt="">
+          <span> Sofa Styling</span>
+        </div>
+
+        <div class="hero-child-img2">
+          <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.35.57 PM.jpeg" alt="">
+          <span>Leather Chair</span>
+        </div>
+
+        <div class="hero-child-img3">
+          <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.20 PM (2).jpeg" alt="">
+          <span>Living Room</span>
+        </div>
+
+        <div class="hero-child-img4">
+          <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.09 PM (1).jpeg" alt="">
+          <span>Workspace</span>
+        </div>
+
+        <div class="hero-sine">&gt;</div>
+      </section>
+
+      <!-- main part starte heare -->
+      <main>
+        <article>
+          <!-- div1 starte heare -->
+          <div class="div1">
+            <h1>Features</h1>
+            <div class="colam1">
+              <div class="colam1-img">
+                <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.21 PM (1).jpeg" alt="">
+              </div>
+              <div class="colam1-text">
+                <h2>Neutral Sofa</h2>
+                <p>
+                  Focus: Two textured beige throw pillows rest neatly on a plush, cream-colored and a upholstered
+                  sofa.chunky knit throw blanket drapes over the
+                </p>
+                <span> <button>Read More</button></span>
+              </div>
+            </div>
+
+            <div class="colam1">
+              <div class="colam1-text">
+                <h2>Workspace</h2>
+                <p>
+                  Focus: A compact wooden folding desk holds an open laptop next to a modern and all white olded
+                  chair.Accents: Lush indoor houseplants, woven
+                </p>
+                <span> <button>Read More</button></span>
+              </div>
+              <div class="colam1-img">
+                <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.09 PM (1).jpeg" alt="">
+              </div>
+            </div>
+
+            <div class="div1-chil-div3">
+
+             <div class="hello-container1">
+
+               <div class="hello-img1">
+                
+                <img src="./my-test-file_files/WhatsApp Image 2026-11-15 at 9.49.07 AM.jpeg" alt="">
+
+                <div class="hello-text1">
+                  
+                  <h2>Modern Room</h2>
+                  <p>Focus: A classic tan tufted leather Barcelona chair and matching</p>
+                  <span> <button>Read More</button></span>
+                </div>
+              </div>
+
+             </div>
+
+             <div class="hello-container1">
+
+                <div class="hello-img1">
+                <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.35.57 PM.jpeg" alt="">
+
+                <div class="hello-text1">
+                  <h2>Modern chair</h2>
+                  <p>Focus: A classic tan tufted leather Barcelona chair and matching</p>
+                  <span> <button>Read More</button></span>
+                </div>
+              </div>
+
+             </div>
+
+             
+            </div>
+          </div>
+
+          <!-- div2 starte heare -->
+          <div class="div2">
+            <div class="div2-chil-div1">
+              <h2>Entire site</h2>
+              <form action="http://127.0.0.1:5500/test-file2.html">
+                <label for="email"></label>
+                <input type="email" name="email" placeholder="Your Email address">
+              </form>
+              <div>singn Up</div>
+            </div>
+
+            <div class="div2-chil-div2">
+              <h2>Prodact Title</h2>
+              <div class="div2-container">
+                <div class="colam2">
+                  <div class="img1">
+                    <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.20 PM (2).jpeg" alt="">
+                    <div><strong>Room Top</strong></div>
+                  </div>
+
+                  <div class="img2">
+                    <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.10 PM (1).jpeg" alt="">
+                    <div><strong> Work Table</strong></div>
+                  </div>
+
+                  <div class="img3">
+                    <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.19 PM (1).jpeg" alt="">
+                    <div><strong>Corner Sofa</strong></div>
+                  </div>
+                </div>
+
+                <div class="colam2">
+                  <div class="img4">
+                    <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.21 PM (1).jpeg" alt="">
+                    <div><strong>White Sofa</strong></div>
+                  </div>
+
+                  <div class="img5">
+                    <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.36.09 PM.jpeg" alt="">
+                    <div><strong>Cornar Top</strong></div>
+                  </div>
+
+                  <div class="img4">
+                    <img src="./my-test-file_files/WhatsApp Image 2026-11-14 at 11.35.56 PM.jpeg" alt="">
+                    <div><strong>Light Bule</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="div2-chil-div3">
+              <ul class="div2-chil-div3-ul1">
+                <h3>Shop</h3>
+                <li>Living Rom</li>
+                <li>Bedroom</li>
+                <li>Diving</li>
+                <li>Office</li>
+                <li>Decor</li>
+                <li>Outdoor</li>
+                <li>Sale</li>
+              </ul>
+
+              <ul class="div2-chil-div3-ul2">
+                <h3>Customer Care</h3>
+                <li>Shipping &amp; Returns</li>
+                <li>Warranty</li>
+                <li>Contact Us</li>
+                <li>FAQ</li>
+                <li>track Order</li>
+                <li>Privacy Policy</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer></footer>
+    </div>
+  <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
