@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --spacing-8vw: 8vw;
+  --spacing-10vw: 10vw;
+  --spacing-20vw: 20vw;
+  --spacing-30vw: 30vw;
+  --spacing-40vw: 40vw;
+  --spacing-50vw: 50vw;
+  --spacing-60vw: 60vw;
+  --spacing-70vw: 70vw;
+  --spacing-80vw: 80vw;
+  --spacing-90vw: 90vw;
+  --spacing-100vw: 100vw;
+  --spacing-8vh: 8vh;
+  --spacing-10vh: 10vh;
+  --spacing-20vh: 20vh;
+  --spacing-30vh: 30vh;
+  --spacing-40vh: 40vh;
+  --spacing-50vh: 50vh;
+  --spacing-60vh: 60vh;
+  --spacing-70vh: 70vh;
+  --spacing-80vh: 80vh;
+  --spacing-90vh: 90vh;
+  --spacing-100vh: 100vh;
+}
+
+@utility link-ul {
+  @apply flex justify-around items-center h-full gap-2
+}
+
+@utility my-nave-link {
+  @apply px-2.5 py-1 rounded-[5px] text-white font-semibold
+}
+
+@utility my-custom-btn {
+  @apply bg-indigo-400 text-white font-semibold px-2.5 py-1 self-center rounded-[5px] hover:scale-105 transition-all duration-500 hover:shadow shadow-black
+}
+@utility hero-section {
+  @apply h-[90%] w-auto py-2 flex items-center flex-col
+}
